@@ -1,0 +1,46 @@
+// Student Grade Evaluation System
+
+let name = prompt("Enter Student Name:");
+let subjects = Number(prompt("How many subjects do you offer?"));
+
+let total = 0;
+
+for (let i = 1; i <= subjects; i++) {
+    let mark = Number(prompt("Enter mark for subject " + i + ":"));
+
+    total += mark;
+}
+
+let average = total / subjects;
+let cgpa = (average / 100) * 4;
+
+let grade;
+let remark;
+
+if (average >= 80) {
+    grade = "A";
+    remark = "Excellent!";
+} else if (average >= 70) {
+    grade = "B";
+    remark = "Very Good!";
+} else if (average >= 60) {
+    grade = "C";
+    remark = "Good!";
+} else if (average >= 50) {
+    grade = "D";
+    remark = "Pass!";
+} else {
+    grade = "F";
+    remark = "Fail! Work Harder.";
+}
+
+// Display Results
+alert(
+    "STUDENT RESULT\n\n" +
+    "Name: " + name + "\n" +
+    "Total Marks: " + total + "\n" +
+    "Average: " + average.toFixed(2) + "%\n" +
+    "Grade: " + grade + "\n" +
+    "CGPA: " + cgpa.toFixed(2) + "/4.00\n" +
+    "Remark: " + remark
+);
